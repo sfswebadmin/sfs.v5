@@ -164,6 +164,11 @@ The committee meets about once a month or less throughout the year. If you are i
             <td>AGM Minutes</td>
             <td><a href="/documents/SFS_AGM_Minutes_2025-10-22.pdf">PDF</a></td>
         </tr>
+        <tr>
+            <td>2026</td>
+            <td>AGM Minutes</td>
+            <td><a href="/documents/SFS_AGM_Minutes_2026-11-04.pdf">PDF</a></td>
+        </tr>
     </tbody>
 </table>
 
