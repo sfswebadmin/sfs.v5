@@ -135,7 +135,16 @@ declare module 'astro:content' {
 		: any;
 
 	type DataEntryMap = {
-		"pastRatings": Record<string, {
+		"films": Record<string, {
+  id: string;
+  body?: string;
+  collection: "films";
+  data: InferEntrySchema<"films">;
+  rendered?: RenderedContent;
+  filePath?: string;
+  digest?: string | number;
+}>;
+"pastRatings": Record<string, {
   id: string;
   body?: string;
   collection: "pastRatings";

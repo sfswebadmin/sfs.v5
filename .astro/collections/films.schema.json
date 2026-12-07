@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "filmOriginalTitle": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "country": {
+      "type": "string"
+    },
+    "releaseDate": {
+      "type": "number"
+    },
+    "duration": {
+      "type": "string"
+    },
+    "certificate": {
+      "type": "string"
+    },
+    "viewingDate": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "locationShowing": {
+      "type": "string"
+    },
+    "trailerLink": {
+      "type": "string",
+      "format": "uri"
+    },
+    "reviewsLink": {
+      "type": "string",
+      "format": "uri"
+    },
+    "filmImage": {
+      "type": "string"
+    },
+    "posterImage": {
+      "type": "string"
+    },
+    "attendance": {
+      "type": "number"
+    },
+    "returns": {
+      "type": "number"
+    },
+    "excellent": {
+      "type": "number"
+    },
+    "good": {
+      "type": "number"
+    },
+    "average": {
+      "type": "number"
+    },
+    "disappointing": {
+      "type": "number"
+    },
+    "awful": {
+      "type": "number"
+    },
+    "ratingsAverage": {
+      "type": "number"
+    },
+    "genreName": {
+      "type": "string"
+    },
+    "taglink": {
+      "type": "string"
+    },
+    "pdfLink": {
+      "type": "string"
+    },
+    "directorsWriters": {
+      "type": "string"
+    },
+    "cast": {
+      "type": "string"
+    },
+    "frontPageSnippet": {
+      "type": "string"
+    },
+    "synopsis": {
+      "type": "string"
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "country",
+    "releaseDate",
+    "duration",
+    "certificate",
+    "viewingDate",
+    "locationShowing",
+    "trailerLink",
+    "reviewsLink",
+    "filmImage",
+    "posterImage",
+    "genreName",
+    "taglink",
+    "pdfLink",
+    "directorsWriters",
+    "cast",
+    "frontPageSnippet",
+    "synopsis"
+  ]
+}
