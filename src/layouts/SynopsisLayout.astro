@@ -43,16 +43,23 @@ if (viewingDate) {
         </div>
         <div class='col-xs-12 col-md-2 text-center'>
           <a href={documentPath} target='_blank'>
-            <i class='fa fa-file-pdf-o fa-3x' aria-hidden='true'></i><br />
+            <i class='fa fa-file-pdf-o fa-3x' aria-hidden='true'></i>
+            <br />
             <span class='text-center'> Download PDF</span>
           </a>
         </div>
       </div>
       <p>
-        <strong class:list={[{ 'd-none': filmOriginalTitle === null }]}>{'(Original Title: ' + filmOriginalTitle + ')'}</strong><br />
-        <strong>{country} ({releaseDate})</strong> {duration}.<br />
-        <strong>Genre:</strong> {genreName}<br />
-        <strong>Directors/writers:</strong> {directorsWriters}<br />
+        <strong class:list={[{ 'd-none': filmOriginalTitle === null }]}>{'(Original Title: ' + filmOriginalTitle + ')'}</strong>
+        <br />
+        <strong>
+          {country} ({releaseDate})
+        </strong>{' '}
+        {duration}.<br />
+        <strong>Genre:</strong> {genreName}
+        <br />
+        <strong>Directors/writers:</strong> {directorsWriters}
+        <br />
         <strong>Cast:</strong> {cast}
       </p>
       <h4 class='text-center'>
@@ -61,9 +68,7 @@ if (viewingDate) {
     </section>
     <section class='review'>
       <h2>Synopsis</h2>
-      <p>
-        {synopsis}
-      </p>
+      <p>{synopsis}</p>
       <h2>Reviews</h2>
       <div class='review__content'>
         <slot />
@@ -136,7 +141,7 @@ if (viewingDate) {
       margin-block-end: 1rem;
 
       &.review__author--review1 {
-        break-after: always;
+        break-after: column;
       }
     }
   }

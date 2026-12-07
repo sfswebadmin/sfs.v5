@@ -1,8 +1,8 @@
-import { defineCollection, z } from "astro:content";
-import { glob, file } from "astro/loaders";
+import { defineCollection, z } from 'astro:content';
+import { glob, file } from 'astro/loaders';
 
 const ratingsTotal = defineCollection({
-  loader: file("src/data/ratingsTotal.json"),
+  loader: file('src/data/ratingsTotal.json'),
   schema: z.object({
     attendance: z.number(),
     returns: z.number(),
@@ -16,7 +16,7 @@ const ratingsTotal = defineCollection({
 });
 
 const pastRatings = defineCollection({
-  loader: file("src/data/pastReactions.json"),
+  loader: file('src/data/pastReactions.json'),
   schema: z.array(
     z.object({
       title: z.string(),
@@ -31,9 +31,9 @@ const pastRatings = defineCollection({
           twoStars: z.string(),
           oneStars: z.string(),
           percentageTotal: z.string(),
-        })
+        }),
       ),
-    })
+    }),
   ),
 });
 
