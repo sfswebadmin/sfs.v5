@@ -4,8 +4,19 @@ import BaseLayout from '../layouts/Base.astro';
 
 // import data
 import siteData from '../data/siteData.json';
-// import films component
-import Films from '../components/Films.astro';
+// import components
+import FilmArticle from '../components/FilmArticle.astro';
+import PosterPanels from '../components/PosterPanels.astro';
+import ratingsTotal from '../data/ratingsTotal.json';
+import HomepageFeedback from '../components/HomepageFeedback.astro';
+
+const filmsSortedByDate = Object.values(import.meta.glob('../pages/synopsis/*.mdx', { eager: true }))
+  .map((film: any) => film)
+  .sort((a, b) => {
+    const aDate = new Date(a.frontmatter.viewingDate).getTime();
+    const bDate = new Date(b.frontmatter.viewingDate).getTime();
+    return aDate - bDate;
+  });
 
 const title = 'Home';
 const description = 'For the best in world cinema and UK independent cinema';
@@ -26,10 +37,10 @@ const keywords = 'films,movies,foreign,uk,independent';
           Or try associate membership &ndash; just pay a one-off fee of £5 and then it's £9 per film (£8 for concessions). Visitors pay £10 a film.
         </p>
         <p>
-          <strong
-            >Doors open 30 minutes before a show. We don't show any pre-film adverts, so please make sure to arrive in good time to get your ticket,
-            grab any refreshments and take your seat.</strong
-          >
+          <strong>
+            Doors open 30 minutes before a show. We don't show any pre-film adverts, so please make sure to arrive in good time to get your ticket,
+            grab any refreshments and take your seat.
+          </strong>
         </p>
         <p>Look below for the great selection of films we've got this year…</p>
       </div>
@@ -37,12 +48,36 @@ const keywords = 'films,movies,foreign,uk,independent';
         <div class='membership-box'>
           <h2 class='text-center'>Become a member</h2>
           <div class='membership-box-button'>
-            <a href='/membership/' role='button' class='btn btn-membership'> Membership and Tickets </a>
+            <a href='/membership/' role='button' class='btn btn-membership'>
+              {' '}
+              Membership and Tickets{' '}
+            </a>
           </div>
         </div>
       </div>
     </div>
-    <Films siteData={siteData} />
+    <PosterPanels films={filmsSortedByDate} />
+
+    <div class='row mt-3'>
+      <section class='col-lg-12'>
+        <a id='sfsfilms'></a>
+        <h2>Our film season for {siteData.filmseason}</h2>
+
+        <p>
+          These screenings are part of Stories of Home, a cross-community project supported by BFI and National Lottery funding, which aims to bring
+          connection and community through film in Swindon, Wiltshire and Gloucestershire.
+        </p>
+
+        <hr />
+
+        {filmsSortedByDate.map((film) => (
+          <FilmArticle film={film.frontmatter} synopsisLink={film.url} />
+        ))}
+      </section>
+      <!--End of film listing section-->
+    </div>
+
+    <HomepageFeedback ratingsTotal={ratingsTotal.ratingsTotal} />
   </div>
 </BaseLayout>
 
