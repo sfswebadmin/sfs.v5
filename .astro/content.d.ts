@@ -142,6 +142,7 @@ declare module 'astro:content' {
   data: InferEntrySchema<"pastRatings">;
   rendered?: RenderedContent;
   filePath?: string;
+  digest?: string | number;
 }>;
 "ratingsTotal": Record<string, {
   id: string;
@@ -150,6 +151,7 @@ declare module 'astro:content' {
   data: InferEntrySchema<"ratingsTotal">;
   rendered?: RenderedContent;
   filePath?: string;
+  digest?: string | number;
 }>;
 
 	};
