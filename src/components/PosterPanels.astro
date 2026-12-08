@@ -1,13 +1,18 @@
 ---
-import { ImageMetadata } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import { type ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
+
+interface Props {
+  films: CollectionEntry<'films'>[];
+}
 
 const { films } = Astro.props;
 
 // filter the films that are equal to or newer than today's date
 const today = Date.now();
 const filteredFilms = films.filter((film) => {
-  const viewingDate = new Date(film.frontmatter.viewingDate).getTime();
+  const viewingDate = new Date(film.data.viewingDate).getTime();
   return viewingDate > today;
 });
 
@@ -38,10 +43,10 @@ if (bannerFilms.length == 0) {
 const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/posters/*.{jpeg,jpg,png,gif,webp}');
 const posters = bannerFilms.map((film) => {
   return {
-    taglink: film.frontmatter.taglink,
-    imagePosterPath: '/src/assets/images/posters/' + film.frontmatter.posterImage,
-    title: film.frontmatter.title,
-    viewingDate: new Date(film.frontmatter.viewingDate).toDateString(),
+    taglink: film.data.taglink,
+    imagePosterPath: '/src/assets/images/posters/' + film.data.posterImage,
+    title: film.data.title,
+    viewingDate: new Date(film.data.viewingDate).toDateString(),
   };
 });
 ---
@@ -52,25 +57,23 @@ const posters = bannerFilms.map((film) => {
     <h3 class:list={[{ 'd-none': hasSubHeading }]}>Our new season starts in September</h3>
     <hr />
     <div class='row'>
-      {
-        posters.map((film) => (
-          <div class='col-lg-4'>
-            <a href={'#' + film.taglink} class='poster-box-link'>
-              <div class='poster-box'>
-                <p>Showing: {film.viewingDate}</p>
-                <Image
-                  src={images[film.imagePosterPath]()}
-                  alt={film.title + ' film poster'}
-                  class='img-responsive poster-box__image'
-                  width='206'
-                  height='305'
-                />
-                <p class='poster-box__more-info'> More Info... </p>
-              </div>
-            </a>
-          </div>
-        ))
-      }
+      {posters.map((film) => (
+        <div class='col-lg-4'>
+          <a href={'#' + film.taglink} class='poster-box-link'>
+            <div class='poster-box'>
+              <p>Showing: {film.viewingDate}</p>
+              <Image
+                src={images[film.imagePosterPath]()}
+                alt={film.title + ' film poster'}
+                class='img-responsive poster-box__image'
+                width='206'
+                height='305'
+              />
+              <p class='poster-box__more-info'> More Info... </p>
+            </div>
+          </a>
+        </div>
+      ))}
     </div>
   </section>
   <!-- end of banner section -->
