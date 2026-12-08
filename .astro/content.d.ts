@@ -144,6 +144,15 @@ declare module 'astro:content' {
   filePath?: string;
   digest?: string | number;
 }>;
+"filmsHistory": Record<string, {
+  id: string;
+  body?: string;
+  collection: "filmsHistory";
+  data: InferEntrySchema<"filmsHistory">;
+  rendered?: RenderedContent;
+  filePath?: string;
+  digest?: string | number;
+}>;
 "pastRatings": Record<string, {
   id: string;
   body?: string;

@@ -38,14 +38,14 @@ const pastRatings = defineCollection({
   ),
 });
 
-const filmHistory = defineCollection({
+const filmsHistory = defineCollection({
   loader: file('src/content/filmhistory/history.json'),
   schema: z.array(
     z.object({
-      DateShow: z.coerce.number(),
+      Dateshown: z.union([z.string(), z.number()]),
       Title: z.string(),
       Director: z.string(),
-      Year: z.string(),
+      Year: z.union([z.string(), z.number()]).nullish(),
       Country: z.string(),
     }),
   ),
@@ -88,4 +88,5 @@ export const collections = {
   ratingsTotal,
   pastRatings,
   films,
+  filmsHistory,
 };
