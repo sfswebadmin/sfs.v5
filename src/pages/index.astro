@@ -70,7 +70,7 @@ const keywords = 'films,movies,foreign,uk,independent';
         <hr />
 
         {films.map((film) => (
-          <FilmArticle film={film.data} synopsisLink={film.data.title} />
+          <FilmArticle film={film.data} synopsisLink={film.id} />
         ))}
       </section>
       <!--End of film listing section-->
