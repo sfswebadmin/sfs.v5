@@ -8,7 +8,7 @@ import siteData from '../data/siteData.json';
 // import components
 import FilmArticle from '../components/FilmArticle.astro';
 import PosterPanels from '../components/PosterPanels.astro';
-import ratingsTotal from '../content/reactionstotal/ratingstotal.json';
+import ratingsTotal from '../data/ratingstotal.json';
 import HomepageFeedback from '../components/HomepageFeedback.astro';
 
 const films = (await getCollection('films')).sort((a, b) => {

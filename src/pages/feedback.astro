@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/Base.astro';
 
 import PastReactions from '../components/PastReactions.astro';
 
-import ratingsTotal from '../content/reactionstotal/ratingstotal.json';
+import ratingsTotal from '../data/ratingstotal.json';
 
 // get films and sort the list by viewing date
 const films = Object.values(import.meta.glob('./synopsis/*.mdx', { eager: true }));
