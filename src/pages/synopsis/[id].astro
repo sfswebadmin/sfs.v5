@@ -51,7 +51,7 @@ const { Content } = await render(film);
 
 <BaseLayout title={film.data.title}>
   <div class='col-md-9'>
-    <section>
+    <section class='mb-4'>
       <div class='row'>
         <div class='col-xs-12 col-md-10'>
           <h1>{title.toUpperCase()}</h1>
@@ -64,110 +64,64 @@ const { Content } = await render(film);
           </a>
         </div>
       </div>
-      <p>
-        <strong class:list={[{ 'd-none': filmOriginalTitle === null }]}>{'(Original Title: ' + filmOriginalTitle + ')'}</strong>
-        <br />
-        <strong>
-          {country} ({releaseDate})
-        </strong>{' '}
-        {duration}.<br />
-        <strong>Genre:</strong> {genreName}
-        <br />
-        <strong>Directors/writers:</strong> {directorsWriters}
-        <br />
-        <strong>Cast:</strong> {cast}
-      </p>
+      <ul class='film-details-list'>
+        <li>
+          <strong class:list={[{ 'd-none': filmOriginalTitle === null }]}>{'(Original Title: ' + filmOriginalTitle + ')'}</strong>
+        </li>
+        <li>
+          <strong>
+            {country} ({releaseDate})
+          </strong>{' '}
+          {duration}
+        </li>
+        <li>
+          <strong>Genre:</strong> {genreName}
+        </li>
+        <li>
+          <strong>Directors/writers:</strong> {directorsWriters}
+        </li>
+        <li>
+          <strong>Cast:</strong> {cast}
+        </li>
+      </ul>
       <h4 class='text-center'>
         Screening {viewDay} {viewMonth} {viewYear} at {locationShowing}
       </h4>
     </section>
-    <section class='review'>
-      <h2>Synopsis</h2>
-      <p>{synopsis}</p>
-      <h2>Reviews</h2>
-      <div class='review__content'>
-        <Content />
-      </div>
-    </section>
+    <Content />
   </div>
 </BaseLayout>
 
-<style>
-  .synopsis-headings {
-    border-top: 2px solid var(--clr-neutral-400);
-    border-bottom: 2px solid var(--clr-neutral-400);
-    margin-top: 5px;
-    padding-top: 2px;
-    padding-bottom: 2px;
+<style is:global>
+  .film-details-list {
+    padding: 0;
+    margin: 0;
+    margin-block-end: 1rem;
+    list-style: none;
   }
+  .synopsis-body {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
 
-  .synopsis-review-heading {
-    border-top: 2px solid var(--clr-neutral-400);
-    border-bottom: 2px solid var(--clr-neutral-400);
-    margin-top: 5px;
-    padding-top: 3px;
-  }
-
-  .synopsis-screening-date {
-    text-align: center;
-    font-style: italic;
-  }
-
-  .synopsis-sfs-title {
-    text-align: center;
-    font-weight: var(--fw-700);
-  }
-
-  .synopsis-image-full-page {
-    margin-bottom: 15px;
-  }
-
-  .main-programme > div > img {
-    margin-top: 10px;
-  }
-
-  .review {
-    text-align: start;
-
-    h2,
-    h3 {
-      border-bottom: 2px solid grey;
-      border-top: 2px solid grey;
-      margin-top: 0.4rem;
+    & h2 {
+      margin-block-end: 0.5rem;
       padding-block: 0.25rem;
+      border-block-start: 2px solid gray;
+      border-block-end: 2px solid gray;
     }
 
-    img {
-      display: block;
-      max-width: 100%;
-      height: auto;
-      object-fit: cover;
-      padding-block-start: 0.5rem;
-      padding-block-end: 1rem;
+    & p.synopsis-body__author {
+      text-align: right;
     }
 
-    & .review__content {
-      columns: unset;
+    & img {
+      margin-block-end: 0.75rem;
     }
 
-    & .review__author {
-      text-align: end;
-      font-style: italic;
-      margin-block-end: 1rem;
-
-      &.review__author--review1 {
-        break-after: column;
-      }
-    }
-  }
-
-  @media screen and (min-width: 992px) {
-    .review {
-      & .review__content {
-        column-count: 2;
-        column-width: auto;
-        column-gap: 2rem;
-      }
+    & div.synopsis-body__lead {
+      grid-column-start: 1;
+      grid-column-end: 3;
     }
   }
 </style>
