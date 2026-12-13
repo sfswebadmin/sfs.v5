@@ -2,20 +2,6 @@ import { defineCollection } from 'astro:content';
 import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const ratingsTotal = defineCollection({
-  loader: file('src/content/reactionstotal/ratingstotal.json'),
-  schema: z.object({
-    attendance: z.number(),
-    returns: z.number(),
-    excellent: z.number(),
-    good: z.number(),
-    average: z.number(),
-    disappointing: z.number(),
-    awful: z.number(),
-    ratingsAverage: z.number(),
-  }),
-});
-
 const pastRatings = defineCollection({
   loader: file('src/content/pastreactions/reactions.json'),
   schema: z.array(
@@ -85,7 +71,6 @@ const films = defineCollection({
 });
 
 export const collections = {
-  ratingsTotal,
   pastRatings,
   films,
   filmsHistory,
