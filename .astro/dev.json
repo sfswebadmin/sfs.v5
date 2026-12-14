@@ -1,5 +1,5 @@
 {
-	"pid": 2699,
+	"pid": 5103,
 	"port": 4321,
 	"url": "http://localhost:4321",
 	"urls": {
@@ -10,5 +10,5 @@
 		"networkInterfaceNames": []
 	},
 	"background": false,
-	"startedAt": "2026-12-13T09:21:55.602Z"
+	"startedAt": "2026-12-14T21:50:28.804Z"
 }

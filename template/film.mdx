@@ -2,43 +2,57 @@
 layout: '../../layouts/SynopsisLayout.astro'
 title: ''
 filmOriginalTitle:
-country: 
-releaseDate: 
+country:
+releaseDate:
 duration: 1 mins
 certificate: Cert 12
 viewingDate: 2025-09-03T19:45:00
 locationShowing: Swindon Arts Centre
-trailerLink: 
-reviewsLink: 
-filmImage: "blank.webp"
-posterImage: "blankposter.webp" 
-attendance: 
-returns: 
-excellent: 
-good: 
-average: 
-disappointing: 
-awful: 
-ratingsAverage: 
-genreName: 
+trailerLink:
+reviewsLink:
+filmImage: 'blank.webp'
+posterImage: 'blankposter.webp'
+attendance:
+returns:
+excellent:
+good:
+average:
+disappointing:
+awful:
+ratingsAverage:
+genreName:
 taglink: '1'
-pdfLink: 
-directorsWriters: ""
-cast: ""
-frontPageSnippet: ""
-synopsis: "" 
+pdfLink:
+directorsWriters: ''
+cast: ''
+frontPageSnippet: ''
+synopsis: ''
 ---
+
 import { Image } from 'astro:assets';
 import filmImage from '../../assets/images/films/blank.webp';
 
+<section class='synopsis-body'>
+<div class='synopsis-body__lead'>
+
+## Synopsis
+
+## Review
+
+</div>
+
+<div>
 <Image src={filmImage} alt="still from the film " width="467" />
 
+<p class='synopsis-body__author'>_Author 1_</p>
 
-<div class="review__author review__author--review1">
 </div>
 
+<div>
 
-<div class="review__author">
-</div>
+<p class='synopsis-body__author'>_Author 2_</p>
 
 ### Film Facts
+
+</div>
+</section>
