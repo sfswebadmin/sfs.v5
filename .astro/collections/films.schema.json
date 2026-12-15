@@ -86,9 +86,6 @@
     "frontPageSnippet": {
       "type": "string"
     },
-    "synopsis": {
-      "type": "string"
-    },
     "$schema": {
       "type": "string"
     }
@@ -110,7 +107,6 @@
     "pdfLink",
     "directorsWriters",
     "cast",
-    "frontPageSnippet",
-    "synopsis"
+    "frontPageSnippet"
   ]
 }

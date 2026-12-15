@@ -66,7 +66,6 @@ const films = defineCollection({
     directorsWriters: z.string(),
     cast: z.string(),
     frontPageSnippet: z.string(),
-    synopsis: z.string(),
   }),
 });
 
