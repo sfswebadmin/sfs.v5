@@ -44,10 +44,9 @@ const { title, description, keywords } = Astro.props;
 
   <body>
     <!-- Google Tag Manager (noscript) -->
-    <noscript
-      ><iframe src='https://www.googletagmanager.com/ns.html?id=GTM-55TGQTV' height='0' width='0' style='display:none;visibility:hidden'
-      ></iframe></noscript
-    >
+    <noscript>
+      <iframe src='https://www.googletagmanager.com/ns.html?id=GTM-55TGQTV' height='0' width='0' style='display:none;visibility:hidden'></iframe>
+    </noscript>
     <!-- End Google Tag Manager (noscript) -->
 
     <Header />
@@ -84,6 +83,8 @@ const { title, description, keywords } = Astro.props;
     --clr-neutral-600: #595959;
     --clr-neutral-800: #282727;
     --clr-neutral-900: #000000;
+
+    --clr-gray-400: #808080;
 
     --clr-blue-400: #4169e1;
 
@@ -200,6 +201,4 @@ const { title, description, keywords } = Astro.props;
     background-color: var(--btn-primary-bg-hover);
     color: var(--btn-primary-clr-hover);
   }
-
-
 </style>
