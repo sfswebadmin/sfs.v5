@@ -89,38 +89,27 @@ const { Content } = await render(film);
   }
   .synopsis-body {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
 
-    & h2 {
-      margin-block-end: 0.5rem;
-      padding-block: 0.25rem;
-      border-block-start: 2px solid var(--clr-gray-400);
-      border-block-end: 2px solid var(--clr-gray-400);
-    }
-
-    & h3 {
-      margin-block-start: 0.5rem;
-      padding-block: 0.25rem;
-      border-block-start: 2px solid var(--clr-gray-400);
-      border-block-end: 2px solid var(--clr-gray-400);
-    }
-
-    & p.synopsis-body__author {
-      text-align: right;
+    & > div {
+      min-width: 0;
     }
 
     & img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
       margin-block-end: 0.75rem;
     }
 
     & div.synopsis-body__lead {
-      grid-column-start: 1;
-      grid-column-end: 3;
+      grid-column: 1 / -1;
     }
 
     @media screen and (width < 600px) {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>
