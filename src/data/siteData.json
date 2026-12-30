@@ -3,5 +3,17 @@
   "description": "For the best in world cinema",
   "filmseason": "2026-2027",
   "fullMembershipCost": "85",
-  "paygMembershipCost": "5"
+  "paygMembershipCost": "5",
+  "fullMemberType": "Season Ticket Member",
+  "fullMemberFee": "£85",
+  "fullMemberTicketPrice": "FREE",
+  "fullMemberConcession": "n/a",
+  "paygMemberType": "Pay As You Go Member",
+  "paygMemberFee": "£5",
+  "paygMemberTicketPrice": "£9",
+  "paygMemberConcession": "£8",
+  "guestMemberType": "Guest",
+  "guestMemberFee": "n/a",
+  "guestMemberTicketPrice": "£10",
+  "guestMemberConcession": "n/a"
 }
